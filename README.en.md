@@ -2,6 +2,10 @@
 
 **A browser game about a small felt creature that learns from you what everyday objects are supposedly for, develops its own rituals and eventually tries to teach you something.**
 
+### [▶ Play in your browser](https://fundling.onrender.com)
+
+Free, no sign-up, no installation.
+
 [Deutsche Version](README.md)
 
 ![The same thimble as a hat, a drum and a hiding place](docs/bilder/fingerhut.gif)
@@ -10,7 +14,7 @@ The creature lives in a drawer and has no idea what our things are. It guesses: 
 
 The game itself is in German.
 
-## Run it
+## Build it yourself
 
 Requires Node.js 22 or newer.
 
@@ -27,4 +31,4 @@ Then open `dist/index.html`.
 
 Oliver ([@Oliverwebdev](https://github.com/Oliverwebdev)) set the idea and the bar and is responsible for the project. Claude Opus 5.6 wrote the learning system, code, graphics, sound and tests. GPT 6.3 Astra contributed the name, the knocking and the inventions as ideas, the in-game texts and the design critique. GPT never saw the code or played the game. The [making-of](docs/ENTSTEHUNG.md) (German) documents proposals, objections and mistakes.
 
-No human playtests have been run yet. No open-source licence has been granted; please open an issue if you want to reuse the code.
+So far two people have played it, Oliver and a family member, and both found it funny. Tests with outsiders are still to come. No open-source licence has been granted; please open an issue if you want to reuse the code.

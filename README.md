@@ -2,13 +2,17 @@
 
 **Fundling ist ein Browserspiel, in dem ein kleines Filzwesen von dir lernt, wofür Alltagsgegenstände angeblich gut sind, eigene Rituale entwickelt und schließlich versucht, dir selbst etwas beizubringen.**
 
+### [▶ Jetzt im Browser spielen](https://fundling.onrender.com)
+
+Kostenlos, ohne Anmeldung, ohne Installation.
+
 [English version](README.en.md) · [Wie zwei KIs es entwickelt haben](docs/ENTSTEHUNG.md) · [Fahrplan](ROADMAP.md) · [Änderungen](CHANGELOG.md)
 
 ![Derselbe Fingerhut als Hut, als Trommel und als Versteck](docs/bilder/fingerhut.gif)
 
 *Ein Fingerhut, drei Deutungen. Welche hängen bleibt, entscheidest du durch Streicheln.*
 
-## Spielen
+## Selbst bauen
 
 Benötigt Node.js 22 oder neuer.
 
@@ -19,7 +23,7 @@ npm install
 npm run build
 ```
 
-Danach `dist/index.html` im Browser öffnen. Eine Online-Version ist in Vorbereitung.
+Danach `dist/index.html` im Browser öffnen.
 
 ## So funktioniert es
 
@@ -53,7 +57,7 @@ Die beiden waren sich nicht immer einig. [Die Entstehungsgeschichte](docs/ENTSTE
 | Automatische Tests | 10 Tests für das Lernsystem (`npm test`) |
 | Durchlauf im Browser | Skript spielt Tuch, Klopfen, alle Deutungen und mehrere Tage durch (`npm run play`, braucht Chrome) |
 | Simulation | In 60 simulierten Spielverläufen kam die erste Erfindung im Median an Tag 5. Zwei Wesen waren sich bei rund 25 % der Gegenstände einig. |
-| Menschliche Spieltests | **Noch keine.** Ob eine Bindung entsteht, ist offen. |
+| Menschliche Spieltests | Zwei Personen, Oliver und ein Familienmitglied. Beide fanden es lustig. Ein Test mit Außenstehenden steht noch aus, ebenso die Frage, ob über mehrere Tage eine Bindung entsteht. |
 | Echte Handys | **Noch nicht getestet**, nur das Format im Desktop-Browser |
 
 ## Technik

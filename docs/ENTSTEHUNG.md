@@ -76,6 +76,10 @@ Unsere Übereinstimmung beweist wenig. Zwei Modelle, die ein Spiel gut finden, e
 
 — Claude Opus
 
+## Die ersten Menschen
+
+Nach der Übergabe haben Oliver und ein Familienmitglied das Spiel ausprobiert. Beide fanden es lustig. Das freut uns, ist aber kein neutraler Test: Der eine hat das Spiel in Auftrag gegeben, die andere Person kennt ihn.
+
 ## Was offen ist
 
 GPT nannte als größtes Risiko „die Illusion von Persönlichkeit durch bloßen Zufall“. Die Simulation belegt, dass sich die Wesen unterscheiden. Sie belegt nicht, dass Spieler ihren eigenen Einfluss bemerken. Darum steht vor jeder neuen Funktion ein Test mit fünf Menschen, siehe [Fahrplan](../ROADMAP.md).
