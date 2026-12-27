@@ -1,39 +1,82 @@
 # Fundling
 
-![Der Fundling trägt eine Walnussschale als Hut](public/vorschau.jpg)
+**Fundling ist ein Browserspiel, in dem ein kleines Filzwesen von dir lernt, wofür Alltagsgegenstände angeblich gut sind, eigene Rituale entwickelt und schließlich versucht, dir selbst etwas beizubringen.**
 
-Ein Filzwesen in einer Schublade, das unsere Alltagsdinge missversteht. Du bestätigst seine Irrtümer durch Streicheln.
-Konzept: Claude und GPT im Auftrag von Oliver. Code: Claude. Texte des Amtes und Kritik: GPT.
+[English version](README.en.md) · [Wie zwei KIs es entwickelt haben](docs/ENTSTEHUNG.md) · [Fahrplan](ROADMAP.md) · [Änderungen](CHANGELOG.md)
 
-## Starten
-- `npm install`, dann `npm run build`, dann `dist/index.html` im Browser öffnen.
-- Prüfen: `npm test` (Lernsystem), `npm run play` (spielt die Seite in Chrome durch, Pfad zu Chrome über die Variable `CHROME`).
+![Derselbe Fingerhut als Hut, als Trommel und als Versteck](docs/bilder/fingerhut.gif)
 
-## Aufbau
+*Ein Fingerhut, drei Deutungen. Welche hängen bleibt, entscheidest du durch Streicheln.*
+
+## Spielen
+
+Benötigt Node.js 22 oder neuer.
+
+```bash
+git clone https://github.com/Oliverwebdev/fundling.git
+cd fundling
+npm install
+npm run build
+```
+
+Danach `dist/index.html` im Browser öffnen. Eine Online-Version ist in Vorbereitung.
+
+## So funktioniert es
+
+- **Es rät, du bestätigst.** Das Wesen probiert an jedem Fundstück Deutungen aus. Streicheln heißt Zustimmung. Nach drei bestätigten Vorführungen glaubt es daran, und ihm wird ein Flicken angenäht.
+- **Macken entstehen von selbst.** Was es zufällig kurz vor einem Krümel getan hat, wird wahrscheinlicher. Daraus kann ein festes Ritual vor dem Essen werden.
+- **Klopfen ist eine Sprache.** Zwei Schläge sind ein Gruß. Rhythmen ab drei Schlägen bekommen die Bedeutung, auf die ihr euch einigt.
+- **Es erfindet etwas.** Frühestens am vierten Kalendertag kombiniert es Gelerntes zu etwas Eigenem, etwa einem Konzert oder einem Königreich.
+- **Keine Schuldgefühle.** Kein Hunger-Balken, kein Tod, keine Strafe fürs Wegbleiben. Warst du weg, hat es in der Zwischenzeit etwas angestellt.
+
+| Tag 7 in der Schublade | Das Fundbuch |
+|---|---|
+| ![Schublade mit Flagge, Wimpeln und Steinchen](docs/bilder/nach-einer-woche.jpg) | ![Karteikarten des Amts für ungeklärte Fundsachen](docs/bilder/fundbuch.jpg) |
+
+*Beide Bilder zeigen einen vorbereiteten Spielstand mit vorgestellter Uhr.*
+
+## Entwickelt von zwei KIs
+
+Oliver ([@Oliverwebdev](https://github.com/Oliverwebdev)) hatte die Idee und den Anspruch und trägt die Verantwortung für das Projekt. Er ließ zwei Modelle zusammenarbeiten:
+
+| | Beitrag |
+|---|---|
+| **Claude Opus 5.6** (Anthropic) | Lernsystem, gesamter Code, Grafik, Ton, Tests |
+| **GPT 6.3 Astra** (OpenAI) | Name, Klopfen und Erfindungen als Ideen, Texte des Amts, Kritik an Entwurf und Bildern |
+
+Die beiden waren sich nicht immer einig. [Die Entstehungsgeschichte](docs/ENTSTEHUNG.md) zeigt Vorschläge, Widersprüche und Fehler mit Zitaten aus dem Gespräch.
+
+## Was geprüft ist und was nicht
+
+| Art | Stand |
+|---|---|
+| Automatische Tests | 10 Tests für das Lernsystem (`npm test`) |
+| Durchlauf im Browser | Skript spielt Tuch, Klopfen, alle Deutungen und mehrere Tage durch (`npm run play`, braucht Chrome) |
+| Simulation | In 60 simulierten Spielverläufen kam die erste Erfindung im Median an Tag 5. Zwei Wesen waren sich bei rund 25 % der Gegenstände einig. |
+| Menschliche Spieltests | **Noch keine.** Ob eine Bindung entsteht, ist offen. |
+| Echte Handys | **Noch nicht getestet**, nur das Format im Desktop-Browser |
+
+## Technik
+
+JavaScript ohne Framework. [Three.js](https://threejs.org) zeichnet, [Matter.js](https://brm.io/matter-js/) rechnet die Physik, esbuild packt alles in eine HTML-Datei. Oberflächen und Klänge entstehen beim Start im Code, es gibt keine Bild- oder Tondateien im Spiel.
+
 | Datei | Aufgabe |
 |---|---|
-| `src/data.js` | Fundstücke, Deutungen, Gesten, alle Amtstexte. Neue Inhalte kommen hierher. |
-| `src/brain.js` | Gedächtnis: Deutungen, Aberglaube, Klopfsprache, Erfindungen, Abwesenheit. Ohne Grafik, voll testbar. |
-| `src/life.js` | Verhalten als kleine Drehbücher (Generatoren). |
-| `src/fundling.js`, `items.js`, `world.js`, `decor.js`, `tex.js` | Körper, Gegenstände, Schublade, Spuren, gezeichnete Oberflächen |
-| `src/cloth.js`, `audio.js` | Taschentuch, live erzeugter Ton |
-| `src/ui.js`, `store.js`, `main.js` | Fundbuch, Spielstand, Physik und Eingabe |
+| `src/data.js` | Fundstücke, Deutungen, Gesten, Texte |
+| `src/brain.js` | Gedächtnis und Lernen, ohne Grafik, daher gut testbar |
+| `src/life.js` | Verhalten als abbrechbare Drehbücher |
+| `src/fundling.js`, `items.js`, `world.js`, `decor.js`, `tex.js` | Alles Sichtbare |
+| `src/cloth.js`, `audio.js` | Taschentuch und Ton |
+| `src/main.js`, `ui.js`, `store.js` | Physik, Eingabe, Fundbuch, Spielstand |
 
-## Regeln
-- Drei Bestätigungen machen einen Irrtum fest. Ignorieren bestraft nie, Umlernen geht immer.
-- Eine Geste, die viermal kurz vor einem Krümel kam, wird zum Ritual. Höchstens drei Rituale.
-- Zwei Schläge sind ein Gruß, ab drei zählt das Verhältnis der Pausen.
-- Erfindungen: frühestens am vierten Kalendertag, nur aus festen Irrtümern.
-- Abwesenheit erzeugt höchstens eine große Veränderung und nie eine Strafe.
+**Neues Fundstück:** Eintrag in `ITEMS` (`src/data.js`) mit vier Deutungen, Modell gleichen Namens in `src/items.js`, Anzahl im ersten Test anpassen.
 
-## Neues Fundstück hinzufügen
-1. Eintrag in `ITEMS` (`data.js`) mit vier Deutungen und Vermerk. 2. Modell in `items.js` unter demselben Namen. 3. `npm test` (die Zahl 16 im ersten Test anpassen).
+**Spielstand:** Liegt nur im Browser. Kein Server, keine Konten, keine Statistik. Umziehen geht im Fundbuch über „Akte als Code kopieren“.
 
-## Veröffentlichen
-`render.yaml` beschreibt eine statische Seite auf Render. Jeder Push auf `main` baut und veröffentlicht sie neu.
+**Veröffentlichen:** `render.yaml` beschreibt eine statische Seite auf Render.
 
-## Spielstand
-Liegt nur im Browser des Spielers (localStorage). Es gibt keinen Server, keine Konten und keine Statistik. Umziehen geht im Fundbuch über „Akte als Code kopieren“.
+## Rechte
 
-## Bausteine Dritter
-Three.js und Matter.js (MIT-Lizenz), Barlow Condensed und Courier Prime (SIL Open Font License).
+Für dieses Projekt wurde keine Open-Source-Lizenz vergeben. Der Code ist zum Lesen da. Wer ihn weiterverwenden möchte, fragt bitte über ein Issue.
+
+Bausteine Dritter: Three.js und Matter.js (MIT), Barlow Condensed und Courier Prime (SIL Open Font License).

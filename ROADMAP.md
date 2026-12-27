@@ -2,7 +2,7 @@
 
 Leitsatz: Nach zwei Wochen soll ein Spieler sagen: „Meiner macht immer diese eine komische Sache. Macht deiner das auch?“
 
-## 0.3 Beobachten (zuerst)
+## Als Nächstes: Beobachten
 Fünf Menschen ohne Erklärung spielen lassen, die ersten drei Minuten zusehen. Nicht helfen, nur beobachten:
 1. Entdecken sie in drei Minuten selbst, wie sie etwas beibringen?
 2. Versuchen sie von sich aus, eine bestimmte Deutung zu erzeugen?
