@@ -3,6 +3,9 @@
 ## 27.12.2026: online
 - Spielbar unter https://fundling.onrender.com
 
+## 0.2.3
+- Behoben: Zwei offene Tabs konnten sich gegenseitig den Spielstand überschreiben. Jetzt spielt nur der zuletzt geöffnete.
+
 ## 0.2.2
 - Fundbuch zeigt „noch unsicher“ und „beinahe überzeugt“ statt einer Zählung (Vorschlag GPT)
 - Behoben: Knöpfe blieben unsichtbar, wenn ein Spielstand verspätet geladen wurde

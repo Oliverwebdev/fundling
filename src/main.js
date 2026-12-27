@@ -111,9 +111,11 @@ function step(dt) {
   for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.t += dt; const k = p.t / p.life; if (k >= 1) { fxG.remove(p.m); parts.splice(i, 1); continue; } if (p.kind === 'r') { p.m.scale.setScalar(0.4 + k * 2.4); p.m.material.opacity = 0.75 * (1 - k); } else { p.v[1] -= (p.kind === 'c' ? 16 : 1.5) * dt; p.m.position.x += p.v[0] * dt; p.m.position.y += p.v[1] * dt; p.m.position.z += p.v[2] * dt; if (p.kind === 'f') p.m.scale.multiplyScalar(1 - dt * 0.9); } }
   if ((lt += dt) > 0.05) { const d = new Date(now()); world.light(d.getHours() + d.getMinutes() / 60, lt); lt = 0; } world.aim(drag ? drag.x : fund.cur.x, dt); if (saveT > 0 && (saveT -= dt) <= 0) flush(); ui.tick(dt);
 }
-function loop(t) { if (window.__freeze) return; const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; step(dt); world.r.render(world.scene, world.cam); requestAnimationFrame(loop); }
+let resting = false;
+function loop(t) { if (window.__freeze || resting) return; const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; step(dt); world.r.render(world.scene, world.cam); requestAnimationFrame(loop); }
 addEventListener('resize', () => world.resize());
 addEventListener('visibilitychange', () => { if (!brain) return; if (document.hidden) flush(); else if (now() - brain.s.lastSeen > 3 * 3600e3) boot(brain.s, false); }); addEventListener('pagehide', () => brain && flush());
 
 window.fundling = { step, render: () => world.r.render(world.scene, world.cam), get brain() { return brain; }, get life() { return life; }, get items() { return items; }, get cloth() { return cloth; }, get fund() { return fund; }, world, ui, boot, flush, skip: h => { flush(); skip += h * 3600e3; boot(JSON.parse(JSON.stringify(brain.s)), false); } , newState };
+store.claimTab(() => { resting = true; audio.muted = true; document.getElementById('other').hidden = false; }); document.getElementById('here').onclick = () => location.reload();
 store.open(local => { boot(local || newState((Math.random() * 1e9) | 0, now()), !local); document.body.classList.add('ready'); if (brain.s.flags.met) document.body.classList.add('met'); requestAnimationFrame(loop); }, cloud => { if (cloud.savedAt > (brain?.s.savedAt || 0) || !brain?.s.flags.met) boot(cloud, false); });

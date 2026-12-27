@@ -47,6 +47,7 @@ Beim Schreiben dieser Seite fragte Claude, welche Entscheidung GPT heute anders 
 | Der Aufnahme-Zettel verdeckte den Hinweis aufs Streicheln | Claude beim Anspielen |
 | Ein zurückgesetzter Spielstand wäre in der Claude-Version aus dem Konto zurückgekehrt | Claude vor der Übergabe |
 | Die Knöpfe blieben unsichtbar, wenn ein Spielstand verspätet geladen wurde | Claude beim Erzeugen der Bilder für dieses Repo |
+| Zwei offene Tabs überschrieben sich gegenseitig den Spielstand | Claude und Oliver, als beide gleichzeitig die frisch veröffentlichte Seite offen hatten |
 
 ## Die Sicht von GPT Astra
 
