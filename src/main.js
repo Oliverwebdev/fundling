@@ -62,7 +62,7 @@ function boot(state, isNew) {
   life = new Life({ brain, f: fund, items, phys, audio, fx, ui, now, night: () => world.dark, onChange: () => { patch(); save(); } });
   outIds().forEach(spawn); syncDecor(); patch(); fresh = !state.flags.met; ui.reset();
   document.body.classList.toggle('met', !fresh); if (fresh) { life.intro = true; fund.goal.z = fund.cur.z = 2.2; cloth = new Cloth(world.scene, 0, 3.4, 2.2, 3.3); life.play(under()); ui.intro(true); }
-  else { life.p.x = fund.cur.x = story ? (sx > 0 ? sx - 9 : sx + 9) : 0; life.queue.push(story ? life.showOff(sx, story.type === 'erfindung' ? story : null) : life.greetBack()); if (story) ui.returned(story); }
+  else { ui.intro(false); life.p.x = fund.cur.x = story ? (sx > 0 ? sx - 9 : sx + 9) : 0; life.queue.push(story ? life.showOff(sx, story.type === 'erfindung' ? story : null) : life.greetBack()); if (story) ui.returned(story); }
   state.lastSeen = now(); save();
 }
 Life.prototype.greetBack = function* () { yield* this.wait(0.4); this.p.ear = 1; this.say('freude'); yield* this.jump(this.p.x, 0, 4.7, 0.3, 1.4); this.p.happy = 1; yield* this.wait(0.8); };
