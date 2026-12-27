@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Fundling</title>
+<meta name="claude:search" content="Fundling ist ein virtuelles Haustier im Browser, eine moderne Tamagotchi-Idee. In einer Schublade lebt ein Filzwesen, das Alltagsdinge missversteht: Ist der Fingerhut ein Hut, eine Trommel oder ein Monster? Man bringt ihm Fundstücke, streichelt, klopft Rhythmen und liest im Fundbuch, was es gelernt hat. 3D im Stil eines Stop-Motion-Films.">
+<meta name="description" content="In einer Schublade lebt ein Filzwesen, das unsere Dinge missversteht. Ist der Fingerhut ein Hut, eine Trommel oder ein Monster? Ein virtuelles Haustier im Browser.">
+<meta property="og:title" content="Fundling"><meta property="og:description" content="Ein Filzwesen in einer Schublade, das unsere Dinge missversteht."><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><!--OG-->
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#123b3e">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONTS*/
+:root{--form:#d8dccb;--card:#e7e9dc;--ink:#1f2b28;--soft:#4c5a54;--line:#9aa595;--blue:#27468c;--red:#a92a1f;--tag:#d3b178;--head:"Barlow Condensed","Arial Narrow",sans-serif;--typ:"Courier Prime","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:#0d0a08;color:var(--ink);font:16px/1.4 var(--typ);overscroll-behavior:none}
+[hidden]{display:none!important}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity 1.2s;user-select:none;-webkit-user-select:none}.ready #c{opacity:1}
+#title{position:fixed;left:0;right:0;top:9%;text-align:center;pointer-events:none;opacity:0;transition:opacity .9s;color:#f3e8cf}.intro.ready:not(.met) #title{opacity:1}
+#title h1{margin:0;font:700 clamp(58px,12vw,128px)/.9 var(--head);text-shadow:0 3px 0 #0b2a2c,0 8px 30px #0009}#title p{display:inline-block;margin:14px 16px 0;padding:5px 12px;background:#123b3e;font-size:17px}
+nav{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;transition:transform .5s,opacity .5s}.intro nav,body:not(.ready) nav{transform:translateY(120px);opacity:0;pointer-events:none}
+nav button{position:relative;display:flex;align-items:center;gap:9px;min-height:58px;padding:6px 24px 6px 36px;border:0;background:var(--tag);font:600 23px/1 var(--head);filter:none;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 72%,0 28%);transition:transform .15s}
+nav button::before{content:"";position:absolute;left:12px;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:#2a170b;box-shadow:0 0 0 3px #b98f52}nav button:hover{transform:translateY(-3px)}nav button:active{transform:translateY(1px)}nav button.new{background:#f0cf8c}nav button.new::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+#slips{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));width:min(430px,calc(100% - 28px));transform:translateX(-50%);cursor:pointer}
+.slip{position:absolute;inset:0 0 auto;background:var(--card);padding:14px 18px 16px;box-shadow:0 10px 26px #0007;transform:rotate(-.6deg);animation:in .45s steps(5);-webkit-mask:radial-gradient(5px at 50% 100%,#0000 98%,#000) 0 0/14px 100%;mask:radial-gradient(5px at 50% 100%,#0000 98%,#000) 0 0/14px 100%}
+.slip.out{opacity:0;transform:translateY(-30px);transition:.3s}.slip b{font:700 21px/1.1 var(--head)}.slip p{margin:4px 0 0}.slip em,article em{position:absolute;right:12px;top:10px;padding:2px 8px;border:2.5px solid var(--red);color:var(--red);font:700 16px/1.15 var(--head);transform:rotate(5deg);animation:stamp .3s .4s both steps(4)}.slip:has(em) b{display:block;padding-right:118px}
+@keyframes in{from{transform:translateY(-130%) rotate(1deg)}}@keyframes stamp{from{transform:scale(2.4) rotate(-8deg);opacity:0}}
+.veil{position:fixed;inset:0;background:#0b0806a8;display:flex}.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font:600 30px/1 var(--head);z-index:2}
+#pocket{align-items:center;justify-content:center;padding:16px}#pocket>div{position:relative;width:min(520px,100%);padding:22px 22px 26px;background:#34404a;color:#f0ead9;box-shadow:inset 0 0 0 7px #34404a,inset 0 0 0 9px #8b98a0}#pocket h2{margin:4px 44px 16px 8px;font:700 28px/1.05 var(--head)}#opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}#opts .empty{grid-column:1/-1;margin:0 8px 8px}
+#opts button{border:0;padding:0 0 10px;background:var(--form);color:var(--ink);font:600 20px/1.1 var(--head);transition:transform .15s}#opts button:hover{transform:rotate(-1.2deg) translateY(-3px)}#opts img{display:block;width:100%;margin-bottom:9px}
+#book{justify-content:flex-end}#book .x{background:var(--form)}#book>div{position:relative;width:min(560px,100%);height:100%;background:var(--form);box-shadow:-12px 0 40px #0009;animation:side .3s steps(6)}@keyframes side{from{transform:translateX(100%)}}#sheet{height:100%;overflow-y:auto;padding:26px 24px 60px}
+#sheet header p:first-child{margin:0;color:var(--soft)}#sheet h1{margin:0 0 12px;font:700 52px/.95 var(--head)}dl{display:grid;grid-template-columns:1.6fr 1fr .8fr;margin:0;border:2px solid var(--ink)}dl div{padding:5px 9px 7px}dl div+div{border-left:2px solid var(--ink)}dt{font:500 15px/1.2 var(--head);color:var(--soft)}dd{margin:0;font-weight:700}
+#nm{width:100%;border:0;border-bottom:2px dotted var(--soft);padding:0;background:none;font:700 17px/1.5 var(--typ);color:var(--blue);border-radius:0}#nm::placeholder{color:#66736d;font-weight:400}.note{color:var(--soft)}
+section{margin-top:30px}h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px;padding-bottom:4px;border-bottom:2px solid var(--ink);font:700 25px/1.1 var(--head)}h2 small{font:500 18px/1 var(--head);color:var(--soft);white-space:nowrap}
+article{position:relative;display:flex;gap:14px;margin-bottom:10px;padding:12px 14px;background:var(--card)}article img{width:84px;height:84px;flex:none;align-self:center}article h3{margin:0;font:700 21px/1.1 var(--head);padding-right:104px}article p{margin:4px 0 0;font-size:15px;line-height:1.35}article .hold{color:var(--soft)}.hold strong{color:var(--blue);font-size:17px}article em{animation:none;font-size:15px}.put{margin-top:7px;min-height:36px;padding:3px 11px;border:2px solid var(--line);background:none;font:600 16px/1 var(--head)}.put:hover{border-color:var(--ink)}article.away img{opacity:.45}article em.v{border-color:var(--soft);color:var(--soft);border-style:dashed}
+article.inv{background:var(--blue);color:#f3f1e4}.inv .hold{color:#cfd7ec}.inv h3{padding-right:0}.empty{color:var(--soft)}#pocket .empty{color:inherit}
+.pat{display:flex;align-items:center;margin-bottom:6px}.pat i{width:12px;height:12px;border-radius:50%;background:var(--ink)}.pat b{height:2px;background:var(--line)}.pat .K{width:12px}.pat .L{width:42px}
+.office p{display:flex;flex-wrap:wrap;gap:8px;margin:0}.office button{min-height:44px;padding:6px 14px;border:2px solid var(--ink);background:none;font:600 18px/1 var(--head)}.office button:hover{background:var(--card)}#io{margin-top:12px}#io p{display:block;margin-bottom:8px}#io textarea{width:100%;font:14px/1.3 var(--typ);padding:8px;border:2px solid var(--line);background:var(--card);margin-bottom:6px}
+@media(max-width:520px){nav{gap:7px}nav button{padding:6px 11px 6px 29px;font-size:19px;gap:6px}#sheet{padding:22px 16px 60px}dl{grid-template-columns:1fr 1fr}dl div:first-child{grid-column:1/-1;border-bottom:2px solid var(--ink)}dl div:nth-child(2){border-left:0}article img{width:66px;height:66px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Schublade mit dem Fundling"></canvas>
+<div id="title"><h1>Fundling</h1><p>Unter dem Tuch bewegt sich etwas. Ziehen Sie es weg.</p></div>
+<div id="slips" role="status"></div>
+<nav><button id="bPocket">Manteltasche</button><button id="bCrumb">Krümel</button><button id="bBook">Fundbuch</button></nav>
+<div id="pocket" class="veil" hidden><div role="dialog" aria-labelledby="pTitle"><button class="x" aria-label="Schließen">×</button><h2 id="pTitle"></h2><div id="opts"></div></div></div>
+<div id="book" class="veil" hidden><div role="dialog" aria-label="Fundbuch"><button class="x" aria-label="Schließen">×</button><div id="sheet"></div></div></div>
+<script>/*BUNDLE*/</script>
+</body></html>
